@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: letter;
+    margin: 13mm 15mm 14mm 15mm;
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "MOD600 — Simulación de Pool de Conexiones PostgreSQL | Marco Cadiz";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  @page :first {
+    @bottom-right { content: none; }
+    @bottom-left { content: none; }
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.2pt;
+    line-height: 1.38;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    border-top: 8px solid #0f4c81;
+    padding-top: 18mm;
+    box-sizing: border-box;
+  }
+  .uni-header {
+    text-align: center;
+    color: #0f4c81;
+  }
+  .uni-header h3 { margin: 0; font-size: 13pt; letter-spacing: 0.5px; }
+  .uni-header p { margin: 4px 0 0 0; font-size: 10.5pt; color: #334155; font-weight: 600; }
+  .cover-main {
+    text-align: center;
+    margin: 14mm 0;
+    padding: 12mm 10mm;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 6px solid #0f4c81;
+    border-radius: 6px;
+  }
+  .tag {
+    display: inline-block;
+    background: #0f4c81;
+    color: white;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .cover-main h1 { font-size: 18.5pt; color: #0f172a; margin: 8px 0 10px 0; line-height: 1.25; }
+  .cover-main .subtitle { font-size: 10.5pt; color: #475569; margin: 0; }
+  .meta-box { width: 82%; margin: 0 auto 14mm auto; border-collapse: collapse; font-size: 10pt; }
+  .meta-box td { padding: 7px 12px; border-bottom: 1px solid #e2e8f0; }
+  .meta-box td.label { font-weight: 700; color: #0f4c81; width: 35%; }
+  .cover-footer { text-align: center; font-size: 9.5pt; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+
+  h2 {
+    font-size: 11.8pt;
+    color: #0f4c81;
+    border-bottom: 2px solid #0f4c81;
+    padding-bottom: 3px;
+    margin: 8px 0 6px 0;
+  }
+  h3 { font-size: 10pt; color: #1e3a8a; margin: 7px 0 4px 0; }
+  p { margin: 0 0 5px 0; text-align: justify; }
+  ul { margin: 2px 0 6px 16px; padding: 0; }
+  li { margin-bottom: 3px; }
+  .exec-box {
+    background: #eff6ff;
+    border-left: 4px solid #1d4ed8;
+    padding: 8px 11px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .kpi-row { display: flex; gap: 8px; margin: 6px 0 9px 0; }
+  .kpi-card {
+    flex: 1; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-top: 3px solid #0f4c81; border-radius: 4px; padding: 5px 7px; text-align: center;
+  }
+  .kpi-card.opt { background: #f0fdf4; border-top-color: #16a34a; }
+  .kpi-val { font-size: 12pt; font-weight: 700; color: #0f172a; }
+  .kpi-lbl { font-size: 7.8pt; color: #475569; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 5px 0 8px 0; }
+  table.data th { background: #0f4c81; color: white; padding: 5px 6px; text-align: center; }
+  table.data td { padding: 4.5px 6px; border-bottom: 1px solid #e2e8f0; text-align: center; }
+  table.data tr:nth-child(even) { background: #f8fafc; }
+  table.data tr.highlight { background: #dcfce7; font-weight: 700; }
+  table.data tr.danger { background: #fee2e2; }
+  .fig { text-align: center; margin: 5px 0 7px 0; }
+  .fig img { max-width: 100%; max-height: 55mm; border: 1px solid #e2e8f0; border-radius: 4px; }
+  .fig.tall img { max-height: 64mm; }
+  .fig-cap { font-size: 8pt; color: #475569; font-style: italic; margin-top: 2px; }
+  .page-break { page-break-before: always; }
+  .rec-box {
+    background: #f0fdf4; border: 1.5px solid #16a34a; border-left: 6px solid #15803d;
+    border-radius: 5px; padding: 10px 13px; margin-top: 8px;
+  }
+  .rec-title { font-weight: 700; color: #14532d; font-size: 10.5pt; margin-bottom: 5px; }
+  .badge-ok { color: #15803d; font-weight: 700; }
+  .badge-no { color: #b91c1c; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1: PORTADA -->
+<div class="cover">
+  <div class="uni-header">
+    <h3>UNIVERSIDAD BOLIVIANA DE INFORMÁTICA</h3>
+    <p>SUB SEDE LA PAZ — CARRERA DE INGENIERÍA DE SISTEMAS</p>
+    <p style="font-weight:400; font-size:9.5pt; margin-top:2px;">Materia: Simulación (MOD600) — Evaluación Final Etapa 3</p>
+  </div>
+
+  <div class="cover-main">
+    <div class="tag">INFORME TÉCNICO — SIMULACIÓN DE SISTEMAS BAJO ESTRÉS</div>
+    <h1>Simulación de un Pool de Conexiones a PostgreSQL para Minimizar el Tiempo de Espera</h1>
+    <p class="subtitle">Análisis estadístico de capacidad, estado transitorio y contención de CPU mediante SimPy</p>
+  </div>
+
+  <table class="meta-box">
+    <tr><td class="label">Estudiante:</td><td>Marco Cadiz</td></tr>
+    <tr><td class="label">Proyecto Asignado:</td><td>Simular un pool de conexiones a PostgreSQL. Decidir el tamaño óptimo del pool para minimizar tiempo de espera.</td></tr>
+    <tr><td class="label">Docente:</td><td>MSc. Lic. Andrés Grover Albino Chambi</td></tr>
+    <tr><td class="label">Semilla Global:</td><td><code>2026</code> (réplicas: <code>2026 + i × 1000</code>)</td></tr>
+    <tr><td class="label">Herramientas:</td><td>Python, SimPy 4.1.2, SciPy, Pandas, Matplotlib</td></tr>
+    <tr><td class="label">Fecha:</td><td>8 de diciembre de 2026 (La Paz, Bolivia)</td></tr>
+  </table>
+
+  <div class="cover-footer">Documento técnico entregado a gerencia para la toma de decisiones de infraestructura.</div>
+</div>
+
+<!-- PÁGINA 2: RESUMEN Y METODOLOGÍA -->
+<h2>1. Resumen Ejecutivo</h2>
+<div class="exec-box"><p style="margin:0;">Para definir el tamaño óptimo del pool de conexiones hacia una base PostgreSQL de 4 núcleos bajo carga de ~316 consultas/segundo, se construyó una simulación de eventos discretos en SimPy. A partir de 1,500 registros reales validados mediante la prueba Kolmogorov-Smirnov (p > 0.05), se simularon 2,500 peticiones por réplica, descartando las primeras 500 por estado transitorio (warm-up) y ejecutando N = 13 réplicas independientes con semillas trazables (margen de error 5%, confianza 95%). Los resultados demuestran que un pool de 4 conexiones congestiona la cola (18.53 ms de espera media), mientras que ampliarlo a 16 provoca contención severa en los núcleos de PostgreSQL (228.29 ms y 1.39% de rechazos HTTP 503). La configuración óptima es pool_size = 6 conexiones: minimiza la espera a 2.98 ms (IC95 [2.34, 3.62] ms), logra un tiempo total de 15.12 ms (IC95 [14.44, 15.81] ms) y garantiza 0.00% de rechazos.</p></div>
+
+<div class="kpi-row">
+  <div class="kpi-card opt"><div class="kpi-val">pool_size = 6</div><div class="kpi-lbl">Tamaño Óptimo Recomendado</div></div>
+  <div class="kpi-card opt"><div class="kpi-val">2.98 ms</div><div class="kpi-lbl">Espera Media IC95 [2.34, 3.62] ms</div></div>
+  <div class="kpi-card opt"><div class="kpi-val">15.12 ms</div><div class="kpi-lbl">Tiempo Total IC95 [14.44, 15.81] ms</div></div>
+  <div class="kpi-card opt"><div class="kpi-val">0.00%</div><div class="kpi-lbl">Tasa de Rechazos HTTP 503</div></div>
+</div>
+
+<h2>2. Metodología</h2>
+<h3>2.1 Ingesta de Datos y Validación Kolmogorov-Smirnov (K-S)</h3>
+<p>Se procesaron <b>1,500 registros reales</b> (<code>datos_reales_postgresql.csv</code>) validando el ajuste de distribuciones mediante <code>scipy.stats.kstest</code> (criterio <i>p</i> &gt; 0.05):</p>
+
+<table class="data">
+  <thead>
+    <tr><th>Variable</th><th>Distribución Ganadora</th><th>Parámetros</th><th>Estadístico K-S</th><th>p-value</th><th>Estado (&gt;0.05)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>interarrival_ms</code></td><td>Exponencial</td><td>media = 3.164 ms</td><td>0.0212</td><td>0.5042</td><td class="badge-ok">VÁLIDO</td></tr>
+    <tr><td><code>tiempo_servicio_ms</code></td><td>Log-Normal</td><td>sigma = 0.354, scale = 8.219 ms</td><td>0.0152</td><td>0.8744</td><td class="badge-ok">VÁLIDO</td></tr>
+  </tbody>
+</table>
+
+<div class="fig">
+  <img src="file:///C:/Users/marco/.gemini/antigravity/scratch/simulacion_pool_postgresql/figuras/fig1_fitting_ks.png" alt="Ajuste K-S">
+  <div class="fig-cap">Figura 1. Histogramas empíricos del CSV frente a las curvas teóricas ajustadas (p &gt; 0.05).</div>
+</div>
+
+<h3>2.2 Modelo SimPy, Reproducibilidad, Warm-up y Réplicas</h3>
+<ul>
+  <li><b>Modelo (2 recursos y 1 cola finita):</b> (1) <code>pool_conexiones</code> (<code>capacity = pool_size</code>) con cola finita máxima <code>MAX_COLA = 150</code> y (2) <code>db_cpu</code> (<code>capacity = 4</code> núcleos). Cada petición ocupa una conexión, consume <code>3.0 ms</code> de red/app y ejecuta su consulta SQL en <code>db_cpu</code> con factor de contención <code>1 + 0.05 × max(0, activos - 4)</code>.</li>
+  <li><b>Reproducibilidad y escala:</b> Semilla explícita <code>2026</code> verificada con corridas idénticas (<code>2.74106 ms</code>); <b>2,500 entidades</b> por réplica.</li>
+  <li><b>Warm-up y N<sub>opt</sub>:</b> Se descartaron las primeras <b>500 entidades</b> (arranque con cola vacía, analizando 2,000 en estado estacionario). Para 5% de margen de error y 95% de confianza, se calculó y ejecutó <b>N<sub>opt</sub> = 13 réplicas</b> independientes por escenario.</li>
+</ul>
+
+<!-- PÁGINA 3: RESULTADOS -->
+<div class="page-break"></div>
+<h2>3. Resultados de la Simulación</h2>
+
+<div class="fig tall">
+  <img src="file:///C:/Users/marco/.gemini/antigravity/scratch/simulacion_pool_postgresql/figuras/fig2_warmup_welch.png" alt="Warm-up">
+  <div class="fig-cap">Figura 2. Serie de tiempo (media móvil de 10 réplicas). Corte del período transitorio en 500 entidades.</div>
+</div>
+
+<div class="fig tall">
+  <img src="file:///C:/Users/marco/.gemini/antigravity/scratch/simulacion_pool_postgresql/figuras/fig3_boxplot_decision.png" alt="Decisión y Boxplot">
+  <div class="fig-cap">Figura 3. Curva de espera vs. tamaño del pool y boxplot de las 13 réplicas independientes por escenario.</div>
+</div>
+
+<h3>3.1 Tabla de Intervalos de Confianza del 95% (N = 13 réplicas por escenario)</h3>
+<table class="data">
+  <thead>
+    <tr><th>Pool Size</th><th>Réplicas</th><th>Espera Media (ms)</th><th>IC95% Espera (ms)</th><th>Tiempo Total (ms)</th><th>IC95% Tiempo Total (ms)</th><th>Rechazos (%)</th></tr>
+  </thead>
+  <tbody>
+    <tr class="danger"><td>4 (Baseline)</td><td>13</td><td>18.53</td><td>[13.62, 23.44]</td><td>30.24</td><td>[25.31, 35.18]</td><td>0.00%</td></tr>
+    <tr class="highlight"><td>6 (Óptimo)</td><td>13</td><td>2.98</td><td>[2.34, 3.62]</td><td>15.12</td><td>[14.44, 15.81]</td><td>0.00%</td></tr>
+    <tr><td>8</td><td>13</td><td>4.00</td><td>[3.26, 4.75]</td><td>16.38</td><td>[15.54, 17.22]</td><td>0.00%</td></tr>
+    <tr><td>10</td><td>13</td><td>6.79</td><td>[3.70, 9.88]</td><td>19.38</td><td>[16.09, 22.67]</td><td>0.00%</td></tr>
+    <tr><td>12</td><td>13</td><td>11.70</td><td>[4.60, 18.80]</td><td>24.60</td><td>[17.07, 32.12]</td><td>0.00%</td></tr>
+    <tr class="danger"><td>16 (Exceso)</td><td>13</td><td>228.29</td><td>[119.92, 336.66]</td><td>243.67</td><td>[134.25, 353.08]</td><td>1.39%</td></tr>
+  </tbody>
+</table>
+
+<!-- PÁGINA 4: RECOMENDACIÓN -->
+<div class="page-break"></div>
+<h2>4. Interpretación Técnica y Recomendación Final</h2>
+<h3>4.1 Análisis de los Escenarios Evaluados</h3>
+<ul>
+  <li><b>Pool insuficiente (<code>pool_size = 4</code>):</b> Como la retención mínima promedio por petición ronda los <code>11.75 ms</code> (<code>3.0 ms</code> de red + <code>8.75 ms</code> de SQL) y llegan peticiones cada <code>3.16 ms</code>, se requieren en promedio ~3.7 conexiones activas. Con solo 4 conexiones disponibles, los picos aleatorios forman largas colas de entrada que elevan la espera media a <b>18.53 ms</b>.</li>
+  <li><b>Pool sobredimensionado (<code>pool_size = 12</code> y <code>16</code>):</b> Al permitir 12 o 16 consultas concurrentes sobre un servidor PostgreSQL de solo 4 núcleos, se produce contención interna de CPU. En <code>pool_size = 16</code> la espera explota a <b>228.29 ms</b> con alta dispersión (IC95 [119.92, 336.66] ms) y se pierde el <b>1.39%</b> del tráfico por llenado de cola.</li>
+  <li><b>Pool óptimo (<code>pool_size = 6</code>):</b> Equilibra perfectamente el acceso al pool y la capacidad real de los 4 núcleos: reduce la espera en un <b>83.9%</b> frente a <code>Pool = 4</code> (de 18.53 ms a <b>2.98 ms</b>), presenta la menor variabilidad en el boxplot y mantiene el tiempo total en <b>15.12 ms</b> sin rechazos.</li>
+</ul>
+
+<h2>5. Recomendación Final a Gerencia</h2>
+<div class="rec-box">
+  <div class="rec-title">DICTAMEN: <span class="badge-ok">APROBAR pool_size = 6</span> | <span class="badge-no">RECHAZAR pool_size = 4 y pool_size ≥ 12</span></div>
+  <p style="margin-bottom:6px;">
+    Se recomienda a gerencia <b>RECHAZAR</b> mantener el pool en 4 conexiones (por congestión de entrada: 18.53 ms de espera) y <b>RECHAZAR</b> sobredimensionarlo a 12 o 16 conexiones (por contención severa de CPU y pérdida de peticiones), y <b>APROBAR el ajuste del pool de conexiones a <code>pool_size = 6</code></b> para la base PostgreSQL de 4 núcleos.
+  </p>
+  <p style="margin:0;">
+    <b>Justificación cuantitativa:</b> Con <code>pool_size = 6</code> se alcanza el mínimo tiempo de espera (<b>2.98 ms</b>, IC95 <b>[2.34, 3.62] ms</b>), un tiempo total de respuesta de <b>15.12 ms</b> (IC95 <b>[14.44, 15.81] ms</b>) y <b>0.00% de rechazos HTTP 503</b>, sin necesidad de ampliar hardware.
+  </p>
+</div>
+
+</body>
+</html>
